@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/organisms/site-header";
 import { Document } from "@/components/templates/document";
 import { Analytics } from "@/features/analytics";
+import { AskFlorian } from "@/features/ask-florian";
 import { BackgroundMusic } from "@/features/background-music";
 import { GridOverlay } from "@/features/grid-overlay";
 import { IntroCover, IntroEntrance } from "@/features/intro-entrance";
@@ -14,6 +15,7 @@ import { ScrollIndicator } from "@/features/scroll-indicator";
 import { ScrollRestore } from "@/features/scroll-restore";
 import { SmoothScroll } from "@/features/smooth-scroll";
 import { UiSound } from "@/features/ui-sound";
+import { chatApiUrl } from "@/lib/env";
 import { getMessages, isLocale, locales } from "@/lib/i18n";
 import { languageAlternates, openGraphLocale } from "@/lib/seo";
 import { siteName, siteUrl } from "@/lib/site";
@@ -87,6 +89,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <IntroCover>
         <SiteHeader locale={locale} messages={messages.header} cvHref={await cvHref(locale)} />
         {children}
+        {chatApiUrl && <AskFlorian locale={locale} messages={messages.chat} />}
         <RouteFocus />
         <ScrollRestore />
         <ScrollIndicator />

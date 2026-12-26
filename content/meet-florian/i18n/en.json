@@ -1,0 +1,85 @@
+{
+  "title": "Meet Florian",
+  "summary": "An AI that answers for me about my background, and says so when it does not know.",
+  "role": "Design and development",
+  "alt": "Chat window of Meet Florian, with an answer and suggested questions",
+  "blocks": {
+    "context": {
+      "title": "Context",
+      "paragraphs": [
+        "A portfolio shows what its author chose to show. A recruiter arrives with their own questions. Meet Florian lets them ask directly, in French or English, without booking a call.",
+        "A visitor can hold the whole conversation without touching the keyboard: three questions are offered at the start, then three more after each answer."
+      ]
+    },
+    "problem": {
+      "title": "The problem",
+      "paragraphs": [
+        "A language model would rather invent than stay silent. About a career, a single wrong date or one imagined job is enough to lose the reader's trust."
+      ]
+    },
+    "answering": {
+      "title": "How an answer is made",
+      "paragraphs": [
+        "The questions people ask most have an answer that I approved. It is served word for word, without calling a model.",
+        "The others go to a model on Amazon Bedrock, with my notes and the conversation so far. It first writes down what is asked, what the notes say and what is missing. The code then checks each sentence and removes those that state a number or a link absent from the notes, or that repeat an earlier answer."
+      ]
+    },
+    "stack": {
+      "title": "Stack"
+    },
+    "decisions": {
+      "title": "Decisions and trade-offs",
+      "items": [
+        {
+          "title": "A small model, well framed",
+          "body": "The model is small and cheap. Reliability comes from the approved answers and the checks around it, not from its size."
+        },
+        {
+          "title": "Nothing is saved",
+          "body": "Conversations stay in memory and disappear after 30 minutes without activity."
+        },
+        {
+          "title": "A bounded cost",
+          "body": "The number of calls to the model is capped each day. Once the cap is reached, the approved answers keep working."
+        }
+      ]
+    },
+    "results": {
+      "title": "Figures",
+      "items": [
+        {
+          "label": "Evaluation cases passed, depending on the run",
+          "value": "71 to 74 out of 75"
+        },
+        {
+          "label": "Automated tests of the API",
+          "value": "60"
+        },
+        {
+          "label": "Languages of the answers",
+          "value": "French and English"
+        }
+      ]
+    },
+    "limits": {
+      "title": "Known limits",
+      "items": [
+        {
+          "title": "A correct number is not a correct sentence",
+          "body": "The checks catch an invented figure, not a misread note. So I read the answers as well as the score."
+        },
+        {
+          "title": "Answers that vary",
+          "body": "The model does not always answer the same question the same way. When a question comes up often, I write an approved answer for it."
+        }
+      ]
+    },
+    "links": {
+      "title": "Links",
+      "labels": {
+        "chat": "Try it",
+        "code": "View the code"
+      }
+    }
+  }
+}

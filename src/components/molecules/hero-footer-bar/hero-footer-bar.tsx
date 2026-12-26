@@ -13,12 +13,17 @@ type HeroFooterBarProps = {
 /** One chrome for both ends of the bar, so the badge and the button can never drift apart. */
 const pill = "h-10 rounded-full border-foreground/40 bg-foreground/10 px-5 backdrop-blur-md";
 
+/** Leaves the bottom right corner to the chat button, on the pages that have one. */
+const BESIDE_CHAT =
+  "[body:has([data-chat-launcher])_&]:max-md:mb-16 [body:has([data-chat-launcher])_&]:md:mr-60";
+
 /** The strip at the foot of the hero: availability on one side, the CV download on the other. */
 export function HeroFooterBar({ badge, cv, cvHref = null, className }: HeroFooterBarProps) {
   return (
     <div
       className={cn(
         "flex flex-col items-center gap-4 font-mono text-xs tracking-widest text-foreground uppercase md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 [text-shadow:0_1px_12px_rgb(0_0_0/0.7)]",
+        BESIDE_CHAT,
         className,
       )}
     >

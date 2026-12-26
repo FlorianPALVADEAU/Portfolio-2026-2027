@@ -1,0 +1,85 @@
+{
+  "title": "Meet Florian",
+  "summary": "Eine KI, die an meiner Stelle Fragen zu meinem Werdegang beantwortet und sagt, wenn sie etwas nicht weiss.",
+  "role": "Konzeption und Entwicklung",
+  "alt": "Chatfenster von Meet Florian mit einer Antwort und vorgeschlagenen Fragen",
+  "blocks": {
+    "context": {
+      "title": "Kontext",
+      "paragraphs": [
+        "Ein Portfolio zeigt, was sein Autor zeigen wollte. Recruiter kommen mit eigenen Fragen. Mit Meet Florian stellen sie diese direkt, auf Französisch oder Englisch und ohne Termin.",
+        "Das ganze Gespräch geht ohne Tastatur: Zu Beginn werden drei Fragen vorgeschlagen, nach jeder Antwort drei weitere."
+      ]
+    },
+    "problem": {
+      "title": "Das Problem",
+      "paragraphs": [
+        "Ein Sprachmodell erfindet lieber etwas, als zu schweigen. Bei einem Werdegang genügt ein falsches Datum oder eine erfundene Stelle, um das Vertrauen zu verlieren."
+      ]
+    },
+    "answering": {
+      "title": "Wie eine Antwort entsteht",
+      "paragraphs": [
+        "Für die häufigsten Fragen gibt es eine Antwort, die ich freigegeben habe. Sie wird Wort für Wort ausgegeben, ohne ein Modell aufzurufen.",
+        "Die übrigen gehen an ein Modell auf Amazon Bedrock, zusammen mit meinen Notizen und dem bisherigen Gespräch. Es hält zuerst fest, was gefragt ist, was in den Notizen steht und was fehlt. Danach prüft der Code jeden Satz und entfernt jene, die eine Zahl oder einen Link nennen, die nicht in den Notizen stehen, oder die eine frühere Antwort wiederholen."
+      ]
+    },
+    "stack": {
+      "title": "Stack"
+    },
+    "decisions": {
+      "title": "Entscheidungen und Kompromisse",
+      "items": [
+        {
+          "title": "Ein kleines Modell, gut eingerahmt",
+          "body": "Das Modell ist klein und günstig. Die Zuverlässigkeit kommt von den freigegebenen Antworten und den Prüfungen, nicht von seiner Grösse."
+        },
+        {
+          "title": "Nichts wird gespeichert",
+          "body": "Gespräche bleiben im Arbeitsspeicher und verschwinden nach 30 Minuten ohne Aktivität."
+        },
+        {
+          "title": "Begrenzte Kosten",
+          "body": "Die Zahl der Modellaufrufe ist pro Tag begrenzt. Ist die Grenze erreicht, funktionieren die freigegebenen Antworten weiter."
+        }
+      ]
+    },
+    "results": {
+      "title": "Zahlen",
+      "items": [
+        {
+          "label": "Bestandene Testfälle der Evaluation, je nach Durchlauf",
+          "value": "71 bis 74 von 75"
+        },
+        {
+          "label": "Automatisierte Tests der API",
+          "value": "60"
+        },
+        {
+          "label": "Sprachen der Antworten",
+          "value": "Französisch und Englisch"
+        }
+      ]
+    },
+    "limits": {
+      "title": "Bekannte Grenzen",
+      "items": [
+        {
+          "title": "Eine richtige Zahl ist noch kein richtiger Satz",
+          "body": "Die Prüfungen erkennen eine erfundene Zahl, nicht eine falsch verstandene Notiz. Darum lese ich neben dem Ergebnis auch die Antworten."
+        },
+        {
+          "title": "Antworten, die variieren",
+          "body": "Das Modell beantwortet dieselbe Frage nicht immer gleich. Kommt eine Frage oft vor, schreibe ich dafür eine freigegebene Antwort."
+        }
+      ]
+    },
+    "links": {
+      "title": "Links",
+      "labels": {
+        "chat": "Ausprobieren",
+        "code": "Code ansehen"
+      }
+    }
+  }
+}

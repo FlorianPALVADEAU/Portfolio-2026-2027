@@ -14,6 +14,14 @@ export const registry = {
         de: () => import("./overbound/i18n/de.json"),
       },
     },
+    "meet-florian": {
+      structure: () => import("./meet-florian/project"),
+      text: {
+        fr: () => import("./meet-florian/i18n/fr.json"),
+        en: () => import("./meet-florian/i18n/en.json"),
+        de: () => import("./meet-florian/i18n/de.json"),
+      },
+    },
     ...sampleProjects,
   },
   note: {

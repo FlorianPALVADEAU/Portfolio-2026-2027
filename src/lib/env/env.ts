@@ -13,3 +13,9 @@ export const publicEnv = {
   contactPhone: optional(process.env.NEXT_PUBLIC_CONTACT_PHONE),
   turnstileSiteKey: optional(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY),
 } as const;
+
+/**
+ * Address of the Meet Florian API. Server only: the browser goes through `/api/chat`. Read when
+ * the pages are built, so setting it needs a new build; without it the site has no chat.
+ */
+export const chatApiUrl = optional(process.env.CHAT_API_URL)?.replace(/\/+$/, "");

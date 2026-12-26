@@ -139,6 +139,20 @@ html.lenis body {
   }
 }
 
+/* `AskFlorian`: the words of an answer appear one after the other; `--i` is the rank of the word. */
+@keyframes chat-word {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-word {
+    animation: chat-word 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i) * 20ms);
+  }
+}
+
 /* Held back while the loader covers the page; set on the root by `IntroEntrance`, never inline,
    so the server HTML and the first client render still match. */
 html[data-intro-pending] [data-intro-step] {

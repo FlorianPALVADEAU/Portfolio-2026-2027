@@ -19,7 +19,10 @@ const BUTTON =
  */
 export function ProjectBar({ locale, labels, next }: ProjectBarProps) {
   return (
-    <div className="pill-in fixed inset-x-0 bottom-0 z-40 flex gap-2 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+    <div
+      data-foot-bar=""
+      className="pill-in fixed inset-x-0 bottom-0 z-40 flex gap-2 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
+    >
       <Link
         href={`/${locale}#works`}
         data-restore-scroll=""
