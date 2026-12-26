@@ -297,5 +297,29 @@
     "retry": "Try again",
     "home": "Back to the home page",
     "work": "See the work"
+  },
+  "chat": {
+    "open": "Chat with my AI",
+    "title": "My AI answers you",
+    "close": "Close",
+    "lead": "Hello! I'm Florian's AI. I answer for him, from what he has told me.",
+    "pick": "Pick a question, or ask your own.",
+    "next": "What next?",
+    "question": "Your question",
+    "send": "Send",
+    "you": "You:",
+    "ai": "AI",
+    "typing": "Writing an answer…",
+    "sources": "Based on",
+    "newTab": "new tab",
+    "note": "Answers from an AI, which can be wrong.",
+    "restart": "Start again",
+    "retry": "Try again",
+    "over": "That was a good talk! This conversation has reached its end. The real Florian can take it from here, through the contact form.",
+    "failures": {
+      "network": "I couldn't answer. Check your connection, then try again.",
+      "limited": "That is a lot of messages at once. Try again in a few minutes.",
+      "daily": "I've talked a lot today. Until tomorrow, I only answer the suggested questions."
+    }
   }
 }

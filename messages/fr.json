@@ -297,5 +297,29 @@
     "retry": "Réessayer",
     "home": "Retour à l'accueil",
     "work": "Voir les projets"
+  },
+  "chat": {
+    "open": "Discuter avec mon IA",
+    "title": "Mon IA vous répond",
+    "close": "Fermer",
+    "lead": "Bonjour ! Je suis l'IA de Florian. Je réponds à sa place, à partir de ce qu'il m'a raconté.",
+    "pick": "Choisissez une question, ou posez la vôtre.",
+    "next": "Et ensuite ?",
+    "question": "Votre question",
+    "send": "Envoyer",
+    "you": "Vous :",
+    "ai": "IA",
+    "typing": "Réponse en cours…",
+    "sources": "D'après",
+    "newTab": "nouvel onglet",
+    "note": "Réponses d'une IA, qui peut se tromper.",
+    "restart": "Recommencer",
+    "retry": "Réessayer",
+    "over": "On a bien discuté ! Cette conversation est arrivée au bout. Le vrai Florian peut prendre la suite via le formulaire de contact.",
+    "failures": {
+      "network": "Je n'ai pas réussi à répondre. Vérifiez votre connexion, puis réessayez.",
+      "limited": "Beaucoup de messages d'un coup. Réessayez dans quelques minutes.",
+      "daily": "J'ai beaucoup parlé aujourd'hui. Jusqu'à demain, je ne réponds plus qu'aux questions proposées."
+    }
   }
 }

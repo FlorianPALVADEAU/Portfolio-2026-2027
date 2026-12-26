@@ -153,7 +153,7 @@ export function SiteFooter({ locale, nav, availability, cv, messages }: SiteFoot
                 <NowPlaying messages={messages.nowPlaying} />
               </div>
             </div>
-            <div className="flex items-center justify-between gap-6 border-t border-background/15 pt-5">
+            <div className="flex items-center justify-between gap-6 border-t border-background/15 pt-5 [body:has([data-chat-launcher])_&]:pr-14 md:[body:has([data-chat-launcher])_&]:pr-56">
               <Rise>
                 <p className="text-background/70">{messages.legal}</p>
               </Rise>

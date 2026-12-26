@@ -1,1 +1,1 @@
-export { publicEnv } from "./env";
+export { chatApiUrl, optional, publicEnv } from "./env";

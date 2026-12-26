@@ -1,0 +1,85 @@
+{
+  "title": "Meet Florian",
+  "summary": "Une IA qui répond à ma place sur mon parcours, et qui dit quand elle ne sait pas.",
+  "role": "Conception et développement",
+  "alt": "Fenêtre de discussion de Meet Florian, avec une réponse et des questions proposées",
+  "blocks": {
+    "context": {
+      "title": "Contexte",
+      "paragraphs": [
+        "Un portfolio montre ce que son auteur a choisi de montrer. Un recruteur, lui, arrive avec ses propres questions. Meet Florian lui permet de les poser directement, en français ou en anglais, sans prendre rendez-vous.",
+        "Le visiteur peut tenir toute la conversation sans toucher au clavier : trois questions lui sont proposées au départ, puis trois autres après chaque réponse."
+      ]
+    },
+    "problem": {
+      "title": "Le problème",
+      "paragraphs": [
+        "Un modèle de langage préfère inventer plutôt que se taire. Sur un parcours professionnel, une seule date fausse ou une seule expérience imaginée suffit à perdre la confiance du lecteur."
+      ]
+    },
+    "answering": {
+      "title": "Comment une réponse est produite",
+      "paragraphs": [
+        "Les questions les plus attendues ont une réponse que j'ai validée. Elle est servie mot pour mot, sans appeler de modèle.",
+        "Les autres partent vers un modèle sur Amazon Bedrock, avec mes fiches et la conversation en cours. Il commence par noter ce qui est demandé, ce que disent les fiches et ce qui manque. Le code relit ensuite chaque phrase et retire celles qui citent un nombre ou un lien absent des fiches, ou qui répètent une réponse déjà donnée."
+      ]
+    },
+    "stack": {
+      "title": "Stack"
+    },
+    "decisions": {
+      "title": "Décisions et compromis",
+      "items": [
+        {
+          "title": "Un petit modèle, bien encadré",
+          "body": "Le modèle est petit et peu coûteux. La fiabilité vient des réponses validées et des contrôles autour de lui, pas de sa taille."
+        },
+        {
+          "title": "Rien n'est enregistré",
+          "body": "Les conversations restent en mémoire et disparaissent après 30 minutes d'inactivité."
+        },
+        {
+          "title": "Un coût borné",
+          "body": "Le nombre d'appels au modèle est plafonné chaque jour. Une fois le plafond atteint, les réponses validées continuent de fonctionner."
+        }
+      ]
+    },
+    "results": {
+      "title": "Chiffres",
+      "items": [
+        {
+          "label": "Cas réussis à l'évaluation, selon les passages",
+          "value": "71 à 74 sur 75"
+        },
+        {
+          "label": "Tests automatisés de l'API",
+          "value": "60"
+        },
+        {
+          "label": "Langues des réponses",
+          "value": "Français et anglais"
+        }
+      ]
+    },
+    "limits": {
+      "title": "Limites connues",
+      "items": [
+        {
+          "title": "Un nombre juste ne fait pas une phrase juste",
+          "body": "Les contrôles repèrent un chiffre inventé, pas une fiche mal comprise. Je relis donc les réponses en plus du score."
+        },
+        {
+          "title": "Des réponses qui varient",
+          "body": "À question identique, le modèle ne répond pas toujours pareil. Quand une question revient souvent, je lui écris une réponse validée."
+        }
+      ]
+    },
+    "links": {
+      "title": "Liens",
+      "labels": {
+        "chat": "Essayer",
+        "code": "Voir le code"
+      }
+    }
+  }
+}

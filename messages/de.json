@@ -302,5 +302,29 @@
     "retry": "Erneut versuchen",
     "home": "Zurück zur Startseite",
     "work": "Projekte ansehen"
+  },
+  "chat": {
+    "open": "Mit meiner KI chatten",
+    "title": "Meine KI antwortet",
+    "close": "Schliessen",
+    "lead": "Guten Tag! Ich bin die KI von Florian. Ich antworte für ihn, auf Englisch oder Französisch, anhand dessen, was er mir erzählt hat.",
+    "pick": "Wählen Sie eine Frage oder stellen Sie Ihre eigene.",
+    "next": "Und als Nächstes?",
+    "question": "Ihre Frage",
+    "send": "Senden",
+    "you": "Sie:",
+    "ai": "KI",
+    "typing": "Antwort wird geschrieben…",
+    "sources": "Quelle:",
+    "newTab": "neuer Tab",
+    "note": "Antworten einer KI, die sich irren kann.",
+    "restart": "Neu beginnen",
+    "retry": "Erneut versuchen",
+    "over": "Das war ein gutes Gespräch! Es ist hier zu Ende. Der echte Florian übernimmt gerne über das Kontaktformular.",
+    "failures": {
+      "network": "Ich konnte nicht antworten. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "limited": "Das waren viele Nachrichten auf einmal. Versuchen Sie es in ein paar Minuten erneut.",
+      "daily": "Ich habe heute viel geredet. Bis morgen beantworte ich nur noch die vorgeschlagenen Fragen."
+    }
   }
 }

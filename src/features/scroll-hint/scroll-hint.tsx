@@ -104,7 +104,7 @@ export function ScrollHint({ label }: ScrollHintProps) {
         anchor="bottom"
         icon={ArrowDown}
         iconClassName={BOUNCE}
-        className="bottom-[var(--hint-bottom,1rem)]"
+        className="bottom-[var(--hint-bottom,1rem)] [body:has([data-chat-launcher])_&]:mb-16"
       >
         {label}
       </PointerTag>
