@@ -14,8 +14,8 @@ const apiKey = () => optional(process.env.CHAT_API_KEY);
 const MAX_BODY_BYTES = 4_000;
 const TIMEOUT_MS = 25_000;
 
-// Per instance: it keeps one visitor from using up the daily quota that every visitor shares.
-const allowMessage = createRateLimiter({ limit: 30, windowMs: 10 * 60 * 1000 });
+// Per instance, so it only slows one visitor down; the API counts across instances, from `X-Visitor`.
+const allowCall = createRateLimiter({ limit: 40, windowMs: 10 * 60 * 1000 });
 
 const refuse = (status: number, detail: string) => Response.json({ detail }, { status });
 
@@ -32,8 +32,7 @@ export async function forwardChat(
   const posts = request.method === "POST";
   // Vercel overwrites this header with the real client address, which is what makes it trustworthy.
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  if (posts && target !== "conversations" && ip && !allowMessage(ip))
-    return refuse(429, "rate_limit");
+  if (posts && ip && !allowCall(ip)) return refuse(429, "rate_limit");
 
   const body = posts ? await request.arrayBuffer() : null;
   if (body && body.byteLength > MAX_BODY_BYTES) return refuse(413, "too_large");
@@ -47,7 +46,7 @@ export async function forwardChat(
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: {
         ...(posts ? { "Content-Type": "application/json" } : {}),
-        ...(key ? { Authorization: `Bearer ${key}` } : {}),
+        ...(key ? { Authorization: `Bearer ${key}`, ...(ip ? { "X-Visitor": ip } : {}) } : {}),
       },
     });
     // Read in full rather than piped: the API sends an answer in one go, once it has checked it.
