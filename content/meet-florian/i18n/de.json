@@ -1,46 +1,79 @@
 {
   "title": "Meet Florian",
-  "summary": "Eine KI, die an meiner Stelle Fragen zu meinem Werdegang beantwortet und sagt, wenn sie etwas nicht weiss.",
-  "role": "Konzeption und Entwicklung",
-  "alt": "Chatfenster von Meet Florian mit einer Antwort und vorgeschlagenen Fragen",
+  "summary": "Mein Double in einem 3D-Büro. Es beantwortet Fragen zu meinem Werdegang und sagt, wenn es etwas nicht weiss.",
+  "role": "Konzept, Design und Entwicklung",
+  "alt": "Florians 3D-Double am Schreibtisch, vor dem Mont Blanc und dem Genfer Jet d'eau",
+  "teaser": {
+    "label": "Ein Gespräch mit Meet Florian: Die Kamera wendet sich dem Gegenstand zu, von dem er spricht. Video ohne Ton."
+  },
   "blocks": {
-    "context": {
-      "title": "Kontext",
+    "why": {
+      "title": "Warum dieses Projekt",
       "paragraphs": [
-        "Ein Portfolio zeigt, was sein Autor zeigen wollte. Recruiter kommen mit eigenen Fragen. Mit Meet Florian stellen sie diese direkt, auf Französisch oder Englisch und ohne Termin.",
-        "Das ganze Gespräch geht ohne Tastatur: Zu Beginn werden drei Fragen vorgeschlagen, nach jeder Antwort drei weitere."
+        "Ein Lebenslauf beantwortet Fragen, die niemand gestellt hat. Im Recruiting will man wissen, ab wann ich verfügbar bin, was ich bei JCDecaux wirklich gemacht habe oder was mir für die Stelle fehlt. Das sollte man sofort fragen können, ohne auf ein erstes Gespräch zu warten.",
+        "Dazu kam ein Grund als Entwickler. Ein Sprachmodell in eine Seite einzubauen, geht schnell. Ihm vor Arbeitgebern meinen Namen anzuvertrauen, verlangt viel mehr Sorgfalt, und genau diese Arbeit hat mich interessiert."
       ]
     },
     "problem": {
-      "title": "Das Problem",
+      "title": "Das Risiko",
       "paragraphs": [
-        "Ein Sprachmodell erfindet lieber etwas, als zu schweigen. Bei einem Werdegang genügt ein falsches Datum oder eine erfundene Stelle, um das Vertrauen zu verlieren."
+        "Ein Sprachmodell füllt Lücken. Fragt man es, ob ich für Kering gearbeitet habe, steht der Name in meinen Notizen, und ein Ja liegt nahe. Tatsächlich war Kering Kunde der Plattform, die ich bei Neurones IT entwickelt habe.",
+        "Der Unterschied wirkt klein. Im Vorstellungsgespräch reicht er, um als jemand zu gelten, der seinen Werdegang aufbläst. Das ganze Projekt baut auf dieser Vorgabe auf: Keine Antwort darf mir etwas zuschreiben, das ich nicht getan habe."
       ]
     },
     "answering": {
-      "title": "Wie eine Antwort entsteht",
+      "title": "Wie es antwortet",
       "paragraphs": [
-        "Für die häufigsten Fragen gibt es eine Antwort, die ich freigegeben habe. Sie wird Wort für Wort ausgegeben, ohne ein Modell aufzurufen.",
-        "Die übrigen gehen an ein Modell auf Amazon Bedrock, zusammen mit meinen Notizen und dem bisherigen Gespräch. Es hält zuerst fest, was gefragt ist, was in den Notizen steht und was fehlt. Danach prüft der Code jeden Satz und entfernt jene, die eine Zahl oder einen Link nennen, die nicht in den Notizen stehen, oder die eine frühere Antwort wiederholen."
+        "Für die erwarteten Fragen sind 48 Antworten im Voraus freigegeben, auf Französisch und Englisch. Sie werden Wort für Wort ausgegeben, ohne ein Modell aufzurufen.",
+        "Bei den übrigen hält das Modell zuerst fest, was gefragt ist, was in meinen Notizen steht und was fehlt. Erst dann schreibt es. Der Code prüft den Text und entfernt jeden Satz, der eine Zahl nennt, die nicht in den Notizen steht, sich wiederholt oder vorgibt, ein Mensch zu sein. Bleibt nichts Belastbares übrig, sagt es, dass es die Antwort nicht kennt."
       ]
     },
     "stack": {
       "title": "Stack"
     },
-    "decisions": {
-      "title": "Entscheidungen und Kompromisse",
+    "character": {
+      "title": "Eine Figur in drei Anläufen",
+      "paragraphs": [
+        "Man sollte mich erkennen. Ein Avatar aus einem Selfie, dann ein generiertes 3D-Modell: Beide haben mich nicht überzeugt. Ich habe eine Zeichnung behalten und sie als Relief animiert. Eine Tiefenkarte gibt ihr Volumen, ein Shader zeichnet Blick, Lider und Mund.",
+        "Er blinzelt, denkt nach und wendet sich der Medaille oder den Zertifikaten zu, wenn er davon spricht. Hinter ihm der Jet d'eau und der Mont Blanc: In der Westschweiz suche ich eine Stelle."
+      ]
+    },
+    "obstacles": {
+      "title": "Was sich gewehrt hat",
       "items": [
         {
-          "title": "Ein kleines Modell, gut eingerahmt",
-          "body": "Das Modell ist klein und günstig. Die Zuverlässigkeit kommt von den freigegebenen Antworten und den Prüfungen, nicht von seiner Grösse."
+          "title": "Immer dieselbe Geschichte",
+          "body": "Ein kleines Modell bringt bei jeder Frage sein bestes Beispiel. Der Code vergleicht deshalb jeden Satz mit dem bereits Gelesenen und verlangt höchstens eine neue Fassung."
         },
         {
-          "title": "Nichts wird gespeichert",
-          "body": "Gespräche bleiben im Arbeitsspeicher und verschwinden nach 30 Minuten ohne Aktivität."
+          "title": "Eine viel zu schwere Suche",
+          "body": "Um die richtige Notiz zu finden, nutzte ich ein Modell von 2,2 GB und eine Vektordatenbank. Eine Rangliste nach Wörtern braucht wenige Dutzend Zeilen und ist bei meinen Testfragen ebenso gut. Ich habe alles ersetzt."
+        }
+      ]
+    },
+    "removed": {
+      "title": "Was ich weggelassen habe",
+      "items": [
+        {
+          "title": "Zwei Ideen, die ablenkten",
+          "body": "Der Kopf folgte der Maus: zehn Sekunden lustig, danach störend. Jede Antwort nannte ihre interne Notiz: im Recruiting nutzlos. Beides ist weg."
         },
         {
-          "title": "Begrenzte Kosten",
-          "body": "Die Zahl der Modellaufrufe ist pro Tag begrenzt. Ist die Grenze erreicht, funktionieren die freigegebenen Antworten weiter."
+          "title": "Eine ganze Infrastruktur",
+          "body": "Die erste Version brauchte einen Server, eine Vektordatenbank und einen Proxy. Die letzte passt in ein einziges Projekt, ohne Server, den man betreuen muss."
+        }
+      ]
+    },
+    "lessons": {
+      "title": "Was ich mitnehme",
+      "items": [
+        {
+          "title": "Zuerst messen, dann glauben",
+          "body": "Eine gute Antwort in einer Demo beweist nichts. Ich habe 75 Testfälle geschrieben, um Versionen zu vergleichen, und lese auch die Texte: Ein gutes Ergebnis kann einen holprigen Satz verbergen."
+        },
+        {
+          "title": "Vertrauen entsteht rund um das Modell",
+          "body": "Das Modell ist klein und günstig. Die Notizen, die freigegebenen Antworten und die Prüfungen zählen mehr als seine Grösse."
         }
       ]
     },
@@ -48,31 +81,59 @@
       "title": "Zahlen",
       "items": [
         {
-          "label": "Bestandene Testfälle der Evaluation, je nach Durchlauf",
-          "value": "71 bis 74 von 75"
+          "label": "Freigegebene Antworten, in zwei Sprachen",
+          "value": "48"
+        },
+        {
+          "label": "Testfälle für die Antworten",
+          "value": "75"
+        },
+        {
+          "label": "Richtige Notiz unter den ersten drei",
+          "value": "55 von 56 Mal"
         },
         {
           "label": "Automatisierte Tests der API",
-          "value": "60"
+          "value": "68"
         },
         {
-          "label": "Sprachen der Antworten",
-          "value": "Französisch und Englisch"
+          "label": "Gewicht der 3D-Möbel",
+          "value": "1,9 MB"
         }
       ]
     },
     "limits": {
-      "title": "Bekannte Grenzen",
+      "title": "Was es nicht kann",
       "items": [
         {
-          "title": "Eine richtige Zahl ist noch kein richtiger Satz",
-          "body": "Die Prüfungen erkennen eine erfundene Zahl, nicht eine falsch verstandene Notiz. Darum lese ich neben dem Ergebnis auch die Antworten."
+          "title": "Einen falschen Satz erkennen",
+          "body": "Die Prüfungen finden eine erfundene Zahl, nicht eine falsch verstandene Notiz. Kommt eine Frage oft vor, gebe ich ihr eine freigegebene Antwort."
         },
         {
-          "title": "Antworten, die variieren",
-          "body": "Das Modell beantwortet dieselbe Frage nicht immer gleich. Kommt eine Frage oft vor, schreibe ich dafür eine freigegebene Antwort."
+          "title": "Mit den Händen reden",
+          "body": "Die Figur bleibt eine Zeichnung im Relief: Der Kopf dreht sich um wenige Grad, die Arme bewegen sich nicht. Mehr würde ein echtes 3D-Modell verlangen, und mir war die Ähnlichkeit wichtiger."
         }
       ]
+    },
+    "making-of": {
+      "alt": "Drei Schritte: die ursprüngliche Zeichnung, ihre graue Tiefenkarte, dann die Figur in der Szene.",
+      "caption": "Von der Zeichnung zur Figur: Die Tiefenkarte gibt das Relief."
+    },
+    "answer-medal": {
+      "alt": "Im dunklen Design wendet sich die Figur der Overbound-Medaille zu, während die Antwort erscheint.",
+      "caption": "Eine Frage zu Overbound: Die Kamera fährt zur Medaille."
+    },
+    "answer-honest": {
+      "alt": "Auf die Frage «Are you really Florian?» stellt die Antwort klar, dass es eine KI ist.",
+      "caption": "Es gibt sich nie als mich aus."
+    },
+    "answer-certificates": {
+      "alt": "Die Figur neben den drei gerahmten Zertifikaten, mit den Links zur Überprüfung im Gespräch.",
+      "caption": "Zertifikate kommen mit ihrem Link zur Überprüfung."
+    },
+    "phones": {
+      "alt": "Drei Smartphones zeigen den Startbildschirm und zwei Gespräche, im hellen und im dunklen Design.",
+      "caption": "Auf dem Smartphone bleibt die Figur über dem Gespräch sichtbar."
     },
     "links": {
       "title": "Links",

@@ -1,46 +1,79 @@
 {
   "title": "Meet Florian",
-  "summary": "An AI that answers for me about my background, and says so when it does not know.",
-  "role": "Design and development",
-  "alt": "Chat window of Meet Florian, with an answer and suggested questions",
+  "summary": "My double, sitting in a 3D office. It answers recruiters about my background, and says when it does not know.",
+  "role": "Concept, design and development",
+  "alt": "Florian's 3D double at his desk, in front of Mont Blanc and the Geneva water fountain",
+  "teaser": {
+    "label": "A conversation with Meet Florian: the camera turns to the object he talks about. Video without sound."
+  },
   "blocks": {
-    "context": {
-      "title": "Context",
+    "why": {
+      "title": "Why I built it",
       "paragraphs": [
-        "A portfolio shows what its author chose to show. A recruiter arrives with their own questions. Meet Florian lets them ask directly, in French or English, without booking a call.",
-        "A visitor can hold the whole conversation without touching the keyboard: three questions are offered at the start, then three more after each answer."
+        "A CV answers questions nobody asked. A recruiter wants to know when I am available, what I really did at JCDecaux, or what I lack for their role. I wanted them to be able to ask right away, without waiting for a first call.",
+        "I also had a developer's reason. Plugging a language model into a page is quick. Trusting it with my name in front of employers takes far more care, and that was the work I was interested in."
       ]
     },
     "problem": {
-      "title": "The problem",
+      "title": "The risk",
       "paragraphs": [
-        "A language model would rather invent than stay silent. About a career, a single wrong date or one imagined job is enough to lose the reader's trust."
+        "A language model fills the gaps. Ask it whether I worked for Kering: the name is in my notes, so it is tempted to say yes. In fact, Kering was a client of the platform I was building at Neurones IT.",
+        "The difference looks small. In an interview, it is enough to look like someone who inflates their background. The whole project is built around that constraint: no answer may credit me with something I have not done."
       ]
     },
     "answering": {
-      "title": "How an answer is made",
+      "title": "How it answers",
       "paragraphs": [
-        "The questions people ask most have an answer that I approved. It is served word for word, without calling a model.",
-        "The others go to a model on Amazon Bedrock, with my notes and the conversation so far. It first writes down what is asked, what the notes say and what is missing. The code then checks each sentence and removes those that state a number or a link absent from the notes, or that repeat an earlier answer."
+        "For the questions people are likely to ask, 48 answers are approved in advance, in French and English. They are served word for word, without calling a model.",
+        "For the others, the model must first write down what is asked, what my notes say and what is missing. Only then does it write. The code checks its text and removes any sentence that holds a figure absent from the notes, repeats itself or claims to be human. If nothing solid is left, it says it does not know."
       ]
     },
     "stack": {
       "title": "Stack"
     },
-    "decisions": {
-      "title": "Decisions and trade-offs",
+    "character": {
+      "title": "A character in three attempts",
+      "paragraphs": [
+        "I wanted people to recognise me. An avatar made from a selfie, then a generated 3D model: neither convinced me. I kept a drawing, and animated it as a relief. A depth map gives it volume, and a shader draws the gaze, the eyelids and the mouth.",
+        "He blinks, thinks, then turns to the medal or the certificates when he talks about them. Behind him, the water fountain and Mont Blanc: French-speaking Switzerland is where I am looking for a job."
+      ]
+    },
+    "obstacles": {
+      "title": "What fought back",
       "items": [
         {
-          "title": "A small model, well framed",
-          "body": "The model is small and cheap. Reliability comes from the approved answers and the checks around it, not from its size."
+          "title": "It kept telling the same story",
+          "body": "A small model serves its best example for every question. So the code compares each sentence with what the visitor has already read, and asks for one rewrite, no more."
         },
         {
-          "title": "Nothing is saved",
-          "body": "Conversations stay in memory and disappear after 30 minutes without activity."
+          "title": "A search far too heavy",
+          "body": "To find the right note, I used a 2.2 GB model and a vector database. A word ranking fits in a few dozen lines and does just as well on my test questions. I replaced it all."
+        }
+      ]
+    },
+    "removed": {
+      "title": "What I took out",
+      "items": [
+        {
+          "title": "Two ideas that distracted",
+          "body": "The head followed the mouse: fun for ten seconds, awkward after that. Each answer named its internal note: no use to a recruiter. Both are gone."
         },
         {
-          "title": "A bounded cost",
-          "body": "The number of calls to the model is capped each day. Once the cap is reached, the approved answers keep working."
+          "title": "A whole infrastructure",
+          "body": "The first version needed a server, a vector database and a proxy. The last one fits in a single project, with no server to look after."
+        }
+      ]
+    },
+    "lessons": {
+      "title": "What I take from it",
+      "items": [
+        {
+          "title": "Measure before believing",
+          "body": "One good answer in a demo proves nothing. I wrote 75 test cases to compare versions, and I read the texts too: a good score can hide a clumsy sentence."
+        },
+        {
+          "title": "Trust is built around the model",
+          "body": "The model is small and cheap. The notes, the approved answers and the checks matter more than its size."
         }
       ]
     },
@@ -48,37 +81,65 @@
       "title": "Figures",
       "items": [
         {
-          "label": "Evaluation cases passed, depending on the run",
-          "value": "71 to 74 out of 75"
+          "label": "Approved answers, in two languages",
+          "value": "48"
+        },
+        {
+          "label": "Test cases for the answers",
+          "value": "75"
+        },
+        {
+          "label": "Right note among the first three",
+          "value": "55 times out of 56"
         },
         {
           "label": "Automated tests of the API",
-          "value": "60"
+          "value": "68"
         },
         {
-          "label": "Languages of the answers",
-          "value": "French and English"
+          "label": "Weight of the 3D furniture",
+          "value": "1.9 MB"
         }
       ]
     },
     "limits": {
-      "title": "Known limits",
+      "title": "What it cannot do",
       "items": [
         {
-          "title": "A correct number is not a correct sentence",
-          "body": "The checks catch an invented figure, not a misread note. So I read the answers as well as the score."
+          "title": "Spot a wrong sentence",
+          "body": "The checks catch an invented figure, not a note that was misunderstood. When a question comes back often, I give it an approved answer."
         },
         {
-          "title": "Answers that vary",
-          "body": "The model does not always answer the same question the same way. When a question comes up often, I write an approved answer for it."
+          "title": "Talk with his hands",
+          "body": "The character is still a drawing in relief: his head turns by a few degrees, his arms do not move. Going further would take a true 3D model, and I chose the likeness."
         }
       ]
+    },
+    "making-of": {
+      "alt": "Three steps: the original drawing, its depth map in grey, then the character in the scene.",
+      "caption": "From drawing to character: the depth map gives the relief."
+    },
+    "answer-medal": {
+      "alt": "In the dark theme, the character turns to the Overbound medal while the answer appears.",
+      "caption": "A question about Overbound: the camera moves to the medal."
+    },
+    "answer-honest": {
+      "alt": "Asked \"Are you really Florian?\", the answer says that it is an AI.",
+      "caption": "It never passes itself off as me."
+    },
+    "answer-certificates": {
+      "alt": "The character next to the three framed certificates, with the verification links in the conversation.",
+      "caption": "Certifications come with their verification link."
+    },
+    "phones": {
+      "alt": "Three phones show the welcome screen and two conversations, in the light and dark themes.",
+      "caption": "On a phone, the character stays visible above the conversation."
     },
     "links": {
       "title": "Links",
       "labels": {
         "chat": "Try it",
-        "code": "View the code"
+        "code": "See the code"
       }
     }
   }
