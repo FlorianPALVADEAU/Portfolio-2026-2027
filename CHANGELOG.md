@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.0.0](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/compare/portfolio-v1.0.0...portfolio-v1.0.0) (2026-12-31)
+
+
+### Features
+
+* **chat:** add the Meet Florian chat and its case study ([#265](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/265)) ([1904ee2](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/commit/1904ee271a3f2add93a3b7fd7b938ead00719814))
+* **chat:** let one visitor send 100 requests in 10 minutes ([#279](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/279)) ([41fcb00](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/commit/41fcb001262b3f1ccd451d9a4a8a1fbb3b85a26a)), refs [#278](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/278)
+* **content:** link the meet florian case study to its 3d site ([#281](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/281)) ([8648d01](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/commit/8648d016d180eb53c88ad599784c81c963fda248)), refs [#280](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/280)
+* **content:** rework the meet florian case study ([#269](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/269)) ([8123022](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/commit/8123022c1ed4662fdd3644863509a11624725b73))
+
+
+### Bug fixes
+
+* **chat:** count the visitors of the chat across instances ([#276](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/276)) ([aa3de39](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/commit/aa3de39649ac407af1cd5fb07ee8686055355f31))
+* **content:** rewrite the meet florian case study in my own voice ([#271](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/271)) ([9f685ce](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/commit/9f685ce0dad26f9cdcfb11abcaaa1d9c2441d8a6))
+* **duck-stage:** fit the model from its authored size in production ([#251](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/issues/251)) ([2f9f9a5](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/commit/2f9f9a5960d1c251b6f2b4427b752ecd2fb6ca9d))
+
 ## [1.0.0](https://github.com/FlorianPALVADEAU/Portfolio-2026-2027/compare/portfolio-v1.0.0...portfolio-v1.0.0) (2026-10-24)
 
 
