@@ -1,13 +1,5 @@
 export type UiSound =
-  | "hover"
-  | "item"
-  | "click"
-  | "pop"
-  | "open"
-  | "close"
-  | "focus"
-  | "whoosh"
-  | "quack";
+  "hover" | "item" | "click" | "pop" | "open" | "close" | "focus" | "whoosh" | "quack";
 
 /** Sounds made of tuned notes; `focus` plays recordings, `whoosh` is shaped noise and `quack` a filtered buzz. */
 type ToneSound = Exclude<UiSound, "focus" | "whoosh" | "quack">;
