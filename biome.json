@@ -10,7 +10,7 @@
       "**",
       "!.next",
       "!next-env.d.ts",
-      "!CHANGELOG.md",
+      "!**/*.md",
       "!.release-please-manifest.json",
       "!package-lock.json",
       "!public/favicon.svg",
@@ -77,6 +77,10 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["src/**/*.test.ts", "src/**/*.test.tsx"],
+      "linter": { "rules": { "correctness": { "noPlaywrightMissingAwait": "off" } } }
+    },
     {
       "includes": ["src/app/**/page.tsx", "src/app/**/layout.tsx"],
       "plugins": ["./biome-plugins/no-raw-html-in-pages.grit"]
