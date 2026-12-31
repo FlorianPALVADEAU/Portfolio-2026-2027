@@ -1,84 +1,129 @@
 {
   "title": "Meet Florian",
-  "summary": "An AI that answers for me about my background, and says so when it does not know.",
-  "role": "Design and development",
-  "alt": "Chat window of Meet Florian, with an answer and suggested questions",
+  "summary": "An AI that answers recruiters about my background, in a 3D office. It works from what I told it, and says when it does not know.",
+  "role": "Concept, content and direction",
+  "alt": "Florian's 3D double at his desk, in front of Mont Blanc and the Geneva water fountain",
+  "teaser": {
+    "label": "A conversation with Meet Florian: the camera turns to the object he talks about. Video without sound."
+  },
   "blocks": {
     "context": {
       "title": "Context",
       "paragraphs": [
-        "A portfolio shows what its author chose to show. A recruiter arrives with their own questions. Meet Florian lets them ask directly, in French or English, without booking a call.",
-        "A visitor can hold the whole conversation without touching the keyboard: three questions are offered at the start, then three more after each answer."
+        "Meet Florian is an AI that answers questions about my background. You can talk to it on this portfolio, or on its own site, in a 3D office with a character that looks like me.",
+        "I am looking for a position in Switzerland, and I wanted recruiters to get an answer straight away, without waiting for a first call. It was also a chance to run a complete AI project, from the idea to the launch."
       ]
     },
     "problem": {
       "title": "The problem",
       "paragraphs": [
-        "A language model would rather invent than stay silent. About a career, a single wrong date or one imagined job is enough to lose the reader's trust."
+        "A language model can make things up when it does not know. For example, Kering was a client of the platform I was developing at Neurones IT, but was never my employer. A model can easily confuse the two.",
+        "In front of a recruiter, I cannot afford that kind of mistake. The AI must therefore rely only on my notes, and say clearly when it does not have the information."
       ]
     },
-    "answering": {
-      "title": "How an answer is made",
+    "role": {
+      "title": "My role",
       "paragraphs": [
-        "The questions people ask most have an answer that I approved. It is served word for word, without calling a model.",
-        "The others go to a model on Amazon Bedrock, with my notes and the conversation so far. It first writes down what is asked, what the notes say and what is missing. The code then checks each sentence and removes those that state a number or a link absent from the notes, or that repeat an earlier answer."
+        "I defined the project: what the AI may or may not say, the tone of the answers, the mood of the office and the visitor's experience. I also provided all the content about my background and approved 48 answers, in French and English."
+      ]
+    },
+    "frontend": {
+      "title": "A front end developed with AI",
+      "paragraphs": [
+        "Three.js is not one of my skills. The front end, from the 3D scene to the character's animation, was therefore developed entirely with the help of artificial intelligence. I set the art direction, tested the versions and asked for corrections until I got the result I wanted."
+      ]
+    },
+    "accelerator": {
+      "title": "AI as an accelerator",
+      "paragraphs": [
+        "I use AI as an accelerator, on the API as well. Here, it let me launch in eight days an idea I could not have built alone in that time. My job is to set the frame, check and decide."
       ]
     },
     "stack": {
       "title": "Stack"
     },
-    "decisions": {
-      "title": "Decisions and trade-offs",
-      "items": [
-        {
-          "title": "A small model, well framed",
-          "body": "The model is small and cheap. Reliability comes from the approved answers and the checks around it, not from its size."
-        },
-        {
-          "title": "Nothing is saved",
-          "body": "Conversations stay in memory and disappear after 30 minutes without activity."
-        },
-        {
-          "title": "A bounded cost",
-          "body": "The number of calls to the model is capped each day. Once the cap is reached, the approved answers keep working."
-        }
+    "answering": {
+      "title": "How it answers",
+      "paragraphs": [
+        "The most common questions have an answer I approved in advance. It is shown as it is, without going through a model.",
+        "The others are sent to a language model on Amazon Bedrock, which writes from my notes. The API then checks the text before showing it and removes, for example, sentences with a figure that does not come from my notes."
+      ]
+    },
+    "drawing": {
+      "title": "A drawing rather than a 3D model",
+      "paragraphs": [
+        "I tried an avatar made from a selfie, then a generated 3D model. Neither gave the result I wanted. The character is therefore a drawing animated in relief: it moves less, but it looks like me."
+      ]
+    },
+    "lighter": {
+      "title": "A lighter version",
+      "paragraphs": [
+        "The first version needed a server, a vector database and a 2.2 GB search model. A word search replaced them, with equivalent results on my test questions and free hosting."
       ]
     },
     "results": {
       "title": "Figures",
       "items": [
         {
-          "label": "Evaluation cases passed, depending on the run",
-          "value": "71 to 74 out of 75"
+          "label": "Approved answers, in two languages",
+          "value": "48"
+        },
+        {
+          "label": "Test cases for the answers",
+          "value": "75"
+        },
+        {
+          "label": "Right note among the first three",
+          "value": "55 out of 56"
         },
         {
           "label": "Automated tests of the API",
-          "value": "60"
+          "value": "68"
         },
         {
-          "label": "Languages of the answers",
-          "value": "French and English"
+          "label": "From first commit to launch",
+          "value": "8 days"
         }
       ]
     },
-    "limits": {
-      "title": "Known limits",
+    "lessons": {
+      "title": "What I would change",
       "items": [
         {
-          "title": "A correct number is not a correct sentence",
-          "body": "The checks catch an invented figure, not a misread note. So I read the answers as well as the score."
+          "title": "Start simpler",
+          "body": "The initial infrastructure was too heavy for about twenty notes. Next time, I will start from the simplest version and add only what the tests justify."
         },
         {
-          "title": "Answers that vary",
-          "body": "The model does not always answer the same question the same way. When a question comes up often, I write an approved answer for it."
+          "title": "Check the meaning better",
+          "body": "The checks catch an invented figure, but not a note that was misunderstood. For now, someone has to read the answers to notice it. That is the next thing to improve."
         }
       ]
+    },
+    "making-of": {
+      "alt": "Three steps: the original drawing, its depth map in grey, then the character in the scene.",
+      "caption": "From drawing to character, using a depth map."
+    },
+    "answer-medal": {
+      "alt": "In the dark theme, the character turns to the Overbound medal while the answer appears.",
+      "caption": "When Overbound comes up, the camera turns to the medal."
+    },
+    "answer-honest": {
+      "alt": "Asked \"Are you really Florian?\", the answer says that it is an AI.",
+      "caption": "When asked, it answers that it is an AI."
+    },
+    "answer-certificates": {
+      "alt": "The character next to the three framed certificates, with the verification links in the conversation.",
+      "caption": "Certifications are shown with their verification link."
+    },
+    "phones": {
+      "alt": "Three phones show the welcome screen and two conversations, in the light and dark themes.",
+      "caption": "On a phone, the character stays visible above the conversation."
     },
     "links": {
       "title": "Links",
       "labels": {
         "chat": "Try it",
-        "code": "View the code"
+        "code": "See the code"
       }
     }
   }

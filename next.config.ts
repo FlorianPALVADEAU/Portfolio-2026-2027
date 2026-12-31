@@ -15,6 +15,7 @@ const STATIC_FOLDERS = [
 const WEEK_SECONDS = 60 * 60 * 24 * 7;
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Frozen when the build starts: reading the clock at request time would date every page "now".
   env: { BUILD_DATE: new Date().toISOString() },
   // Spotify only accepts a loopback IP as redirect URI, so the setup guide opens the dev server there.

@@ -1,78 +1,123 @@
 {
   "title": "Meet Florian",
-  "summary": "Eine KI, die an meiner Stelle Fragen zu meinem Werdegang beantwortet und sagt, wenn sie etwas nicht weiss.",
-  "role": "Konzeption und Entwicklung",
-  "alt": "Chatfenster von Meet Florian mit einer Antwort und vorgeschlagenen Fragen",
+  "summary": "Eine KI, die in einem 3D-Büro Fragen zu meinem Werdegang beantwortet. Sie stützt sich auf das, was ich ihr erzählt habe, und sagt, wenn sie etwas nicht weiss.",
+  "role": "Konzept, Inhalt und Projektleitung",
+  "alt": "Florians 3D-Double am Schreibtisch, vor dem Mont Blanc und dem Genfer Jet d'eau",
+  "teaser": {
+    "label": "Ein Gespräch mit Meet Florian: Die Kamera wendet sich dem Gegenstand zu, von dem er spricht. Video ohne Ton."
+  },
   "blocks": {
     "context": {
       "title": "Kontext",
       "paragraphs": [
-        "Ein Portfolio zeigt, was sein Autor zeigen wollte. Recruiter kommen mit eigenen Fragen. Mit Meet Florian stellen sie diese direkt, auf Französisch oder Englisch und ohne Termin.",
-        "Das ganze Gespräch geht ohne Tastatur: Zu Beginn werden drei Fragen vorgeschlagen, nach jeder Antwort drei weitere."
+        "Meet Florian ist eine KI, die Fragen zu meinem Werdegang beantwortet. Man kann hier im Portfolio mit ihr sprechen oder auf ihrer eigenen Website, in einem 3D-Büro mit einer Figur, die mir ähnlich sieht.",
+        "Ich suche eine Stelle in der Schweiz und wollte, dass man im Recruiting sofort eine Antwort bekommt, ohne auf ein erstes Gespräch zu warten. Es war auch die Gelegenheit, ein vollständiges KI-Projekt von der Idee bis zum Start zu führen."
       ]
     },
     "problem": {
       "title": "Das Problem",
       "paragraphs": [
-        "Ein Sprachmodell erfindet lieber etwas, als zu schweigen. Bei einem Werdegang genügt ein falsches Datum oder eine erfundene Stelle, um das Vertrauen zu verlieren."
+        "Ein Sprachmodell kann etwas erfinden, wenn es die Antwort nicht kennt. Kering war zum Beispiel Kunde der Plattform, die ich bei Neurones IT entwickelt habe, aber nie mein Arbeitgeber. Ein Modell kann das leicht verwechseln.",
+        "Im Recruiting kann ich mir solche Fehler nicht leisten. Die KI muss sich deshalb ausschliesslich auf meine Notizen stützen und klar sagen, wenn ihr eine Information fehlt."
       ]
     },
-    "answering": {
-      "title": "Wie eine Antwort entsteht",
+    "role": {
+      "title": "Meine Rolle",
       "paragraphs": [
-        "Für die häufigsten Fragen gibt es eine Antwort, die ich freigegeben habe. Sie wird Wort für Wort ausgegeben, ohne ein Modell aufzurufen.",
-        "Die übrigen gehen an ein Modell auf Amazon Bedrock, zusammen mit meinen Notizen und dem bisherigen Gespräch. Es hält zuerst fest, was gefragt ist, was in den Notizen steht und was fehlt. Danach prüft der Code jeden Satz und entfernt jene, die eine Zahl oder einen Link nennen, die nicht in den Notizen stehen, oder die eine frühere Antwort wiederholen."
+        "Ich habe das Projekt definiert: was die KI sagen darf und was nicht, den Ton der Antworten, die Stimmung des Büros und das Erlebnis für die Besucher. Ausserdem habe ich alle Inhalte zu meinem Werdegang geliefert und 48 Antworten auf Französisch und Englisch freigegeben."
+      ]
+    },
+    "frontend": {
+      "title": "Ein Frontend, mit KI entwickelt",
+      "paragraphs": [
+        "Three.js gehört nicht zu meinen Kompetenzen. Das Frontend, von der 3D-Szene bis zur Animation der Figur, wurde deshalb vollständig mithilfe künstlicher Intelligenz entwickelt. Ich habe die gestalterische Richtung vorgegeben, die Versionen getestet und Korrekturen verlangt, bis das Ergebnis meinen Vorstellungen entsprach."
+      ]
+    },
+    "accelerator": {
+      "title": "KI als Beschleuniger",
+      "paragraphs": [
+        "Ich nutze KI als Beschleuniger, auch bei der API. Hier konnte ich damit in acht Tagen eine Idee online bringen, die ich allein in dieser Zeit nicht hätte umsetzen können. Meine Arbeit besteht darin, den Rahmen zu setzen, zu prüfen und zu entscheiden."
       ]
     },
     "stack": {
       "title": "Stack"
     },
-    "decisions": {
-      "title": "Entscheidungen und Kompromisse",
-      "items": [
-        {
-          "title": "Ein kleines Modell, gut eingerahmt",
-          "body": "Das Modell ist klein und günstig. Die Zuverlässigkeit kommt von den freigegebenen Antworten und den Prüfungen, nicht von seiner Grösse."
-        },
-        {
-          "title": "Nichts wird gespeichert",
-          "body": "Gespräche bleiben im Arbeitsspeicher und verschwinden nach 30 Minuten ohne Aktivität."
-        },
-        {
-          "title": "Begrenzte Kosten",
-          "body": "Die Zahl der Modellaufrufe ist pro Tag begrenzt. Ist die Grenze erreicht, funktionieren die freigegebenen Antworten weiter."
-        }
+    "answering": {
+      "title": "Wie sie antwortet",
+      "paragraphs": [
+        "Für die häufigsten Fragen gibt es eine Antwort, die ich im Voraus freigegeben habe. Sie wird unverändert angezeigt, ohne Umweg über ein Modell.",
+        "Die übrigen gehen an ein Sprachmodell auf Amazon Bedrock, das auf Basis meiner Notizen schreibt. Die API prüft den Text, bevor sie ihn anzeigt, und entfernt zum Beispiel Sätze mit einer Zahl, die nicht aus meinen Notizen stammt."
+      ]
+    },
+    "drawing": {
+      "title": "Eine Zeichnung statt eines 3D-Modells",
+      "paragraphs": [
+        "Ich habe einen Avatar aus einem Selfie ausprobiert, dann ein generiertes 3D-Modell. Beides hat mir nicht gefallen. Die Figur ist deshalb eine Zeichnung, als Relief animiert: Sie bewegt sich weniger, sieht mir aber ähnlich."
+      ]
+    },
+    "lighter": {
+      "title": "Eine leichtere Version",
+      "paragraphs": [
+        "Die erste Version brauchte einen Server, eine Vektordatenbank und ein Suchmodell von 2,2 GB. Eine Wortsuche hat sie ersetzt, mit gleichwertigen Ergebnissen bei meinen Testfragen und kostenlosem Hosting."
       ]
     },
     "results": {
       "title": "Zahlen",
       "items": [
         {
-          "label": "Bestandene Testfälle der Evaluation, je nach Durchlauf",
-          "value": "71 bis 74 von 75"
+          "label": "Freigegebene Antworten, in zwei Sprachen",
+          "value": "48"
+        },
+        {
+          "label": "Testfälle für die Antworten",
+          "value": "75"
+        },
+        {
+          "label": "Richtige Notiz unter den ersten drei",
+          "value": "55 von 56"
         },
         {
           "label": "Automatisierte Tests der API",
-          "value": "60"
+          "value": "68"
         },
         {
-          "label": "Sprachen der Antworten",
-          "value": "Französisch und Englisch"
+          "label": "Vom ersten Commit bis zum Start",
+          "value": "8 Tage"
         }
       ]
     },
-    "limits": {
-      "title": "Bekannte Grenzen",
+    "lessons": {
+      "title": "Was ich ändern würde",
       "items": [
         {
-          "title": "Eine richtige Zahl ist noch kein richtiger Satz",
-          "body": "Die Prüfungen erkennen eine erfundene Zahl, nicht eine falsch verstandene Notiz. Darum lese ich neben dem Ergebnis auch die Antworten."
+          "title": "Einfacher anfangen",
+          "body": "Die anfängliche Infrastruktur war zu schwer für rund zwanzig Notizen. Nächstes Mal beginne ich mit der einfachsten Version und ergänze nur, was die Tests rechtfertigen."
         },
         {
-          "title": "Antworten, die variieren",
-          "body": "Das Modell beantwortet dieselbe Frage nicht immer gleich. Kommt eine Frage oft vor, schreibe ich dafür eine freigegebene Antwort."
+          "title": "Den Sinn besser prüfen",
+          "body": "Die Prüfungen erkennen eine erfundene Zahl, aber keine falsch verstandene Notiz. Im Moment muss man die Antworten lesen, um das zu bemerken. Das ist der nächste Punkt, den ich verbessern will."
         }
       ]
+    },
+    "making-of": {
+      "alt": "Drei Schritte: die ursprüngliche Zeichnung, ihre graue Tiefenkarte, dann die Figur in der Szene.",
+      "caption": "Von der Zeichnung zur Figur, mithilfe einer Tiefenkarte."
+    },
+    "answer-medal": {
+      "alt": "Im dunklen Design wendet sich die Figur der Overbound-Medaille zu, während die Antwort erscheint.",
+      "caption": "Geht es um Overbound, wendet sich die Kamera der Medaille zu."
+    },
+    "answer-honest": {
+      "alt": "Auf die Frage «Are you really Florian?» stellt die Antwort klar, dass es eine KI ist.",
+      "caption": "Auf Nachfrage antwortet sie, dass sie eine KI ist."
+    },
+    "answer-certificates": {
+      "alt": "Die Figur neben den drei gerahmten Zertifikaten, mit den Links zur Überprüfung im Gespräch.",
+      "caption": "Zertifikate werden mit ihrem Link zur Überprüfung angezeigt."
+    },
+    "phones": {
+      "alt": "Drei Smartphones zeigen den Startbildschirm und zwei Gespräche, im hellen und im dunklen Design.",
+      "caption": "Auf dem Smartphone bleibt die Figur über dem Gespräch sichtbar."
     },
     "links": {
       "title": "Links",
