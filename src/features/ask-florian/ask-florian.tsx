@@ -10,7 +10,6 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { glue } from "./answer-blocks";
 import { ChatExchange } from "./chat-exchange";
 import { ChatForm } from "./chat-form";
-import { onOpenChat, openChat } from "./open-chat";
 import { useChat } from "./use-chat";
 
 /** Space kept above the latest question once it is at the top of the list, in pixels. */
@@ -33,15 +32,6 @@ export function AskFlorian({ locale, messages }: AskFlorianProps) {
   const failed = exchanges.at(-1)?.failure === "network";
   const missing = !started && suggestions.length === 0;
 
-  useEffect(
-    () =>
-      onOpenChat(() => {
-        dialog.current?.showModal();
-        if (missing) void loadSuggestions();
-      }),
-    [loadSuggestions, missing],
-  );
-
   useEffect(() => {
     const question = latest.current;
     if (!question) return;
@@ -59,6 +49,11 @@ export function AskFlorian({ locale, messages }: AskFlorianProps) {
       latest.current?.focus({ preventScroll: true });
   }, [busy]);
 
+  function open() {
+    dialog.current?.showModal();
+    if (missing) void loadSuggestions();
+  }
+
   function restart() {
     chat.restart();
     top.current?.focus();
@@ -72,7 +67,7 @@ export function AskFlorian({ locale, messages }: AskFlorianProps) {
         data-sound="open"
         aria-haspopup="dialog"
         aria-label={messages.open}
-        onClick={openChat}
+        onClick={open}
         className="pill-in fixed right-4 bottom-4 z-40 flex cursor-pointer items-center gap-2.5 rounded-full border border-border bg-background p-1.5 text-sm font-medium text-foreground transition-colors hover:border-accent focus-visible:outline-offset-4 md:pr-5 lg:right-6 lg:bottom-6 max-lg:[body:has([data-foot-bar])_&]:bottom-20"
       >
         <Image

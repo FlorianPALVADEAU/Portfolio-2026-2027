@@ -7,7 +7,6 @@ import { Rise } from "@/components/atoms/rise";
 import { RiseText } from "@/components/atoms/rise-text";
 import { Text } from "@/components/atoms/text";
 import { StoryPanel } from "@/components/molecules/story-panel";
-import { CHAT_HREF, ChatTrigger } from "@/features/ask-florian";
 import { VideoPlayer } from "@/features/video-player";
 
 type PlayerLabels = Parameters<typeof VideoPlayer>[0]["labels"];
@@ -114,20 +113,14 @@ export function ProjectIntro({
                 <ul className="flex flex-wrap gap-3">
                   {links.map(({ id, href, label }, index) => (
                     <li key={id}>
-                      {href === CHAT_HREF ? (
-                        <ChatTrigger className={`${linkClass(index)} cursor-pointer`}>
-                          {label}
-                        </ChatTrigger>
-                      ) : (
-                        <Link href={href} external className={linkClass(index)}>
-                          {label}
-                          <Icon
-                            icon={ArrowUpRight}
-                            size="sm"
-                            className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                          />
-                        </Link>
-                      )}
+                      <Link href={href} external className={linkClass(index)}>
+                        {label}
+                        <Icon
+                          icon={ArrowUpRight}
+                          size="sm"
+                          className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                        />
+                      </Link>
                     </li>
                   ))}
                 </ul>

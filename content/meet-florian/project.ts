@@ -18,7 +18,7 @@ export default {
       id: "links",
       type: "links",
       items: [
-        { id: "chat", href: "#chat" },
+        { id: "chat", href: "https://meet.palvadeau.ch" },
         { id: "code", href: "https://github.com/FlorianPALVADEAU/MeetWithFlorian" },
       ],
     },
