@@ -5,10 +5,8 @@ import { ProjectBack } from "@/components/organisms/project-back";
 import { ProjectBar } from "@/components/organisms/project-bar";
 import { ProjectIntro } from "@/components/organisms/project-intro";
 import { ProjectOutro } from "@/components/organisms/project-outro";
-import { CHAT_HREF } from "@/features/ask-florian";
 import { MAIN_ID } from "@/features/route-focus";
 import { StoryRail } from "@/features/story-rail";
-import { chatApiUrl } from "@/lib/env";
 import type { Locale, Messages } from "@/lib/i18n";
 
 type ProjectDetailProps = {
@@ -76,10 +74,7 @@ export function ProjectDetail({
           stack={stack?.type === "stack" ? { title: stack.title, items: stack.items } : null}
           links={
             links?.type === "links"
-              ? links.items
-                  // A site built without the chat has nothing behind this link.
-                  .filter(({ href }) => href !== CHAT_HREF || chatApiUrl)
-                  .map(({ id, href }) => ({ id, href, label: links.labels[id] ?? id }))
+              ? links.items.map(({ id, href }) => ({ id, href, label: links.labels[id] ?? id }))
               : []
           }
         />
