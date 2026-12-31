@@ -15,7 +15,7 @@ const MAX_BODY_BYTES = 4_000;
 const TIMEOUT_MS = 25_000;
 
 // Per instance, so it only slows one visitor down; the API counts across instances, from `X-Visitor`.
-const allowCall = createRateLimiter({ limit: 40, windowMs: 10 * 60 * 1000 });
+const allowCall = createRateLimiter({ limit: 100, windowMs: 10 * 60 * 1000 });
 
 const refuse = (status: number, detail: string) => Response.json({ detail }, { status });
 
