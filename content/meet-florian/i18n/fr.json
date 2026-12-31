@@ -1,80 +1,64 @@
 {
   "title": "Meet Florian",
-  "summary": "Mon double, installé dans un bureau en 3D. Il répond aux recruteurs sur mon parcours, et dit quand il ne sait pas.",
-  "role": "Conception, design et développement",
+  "summary": "Une IA qui répond aux recruteurs sur mon parcours, dans un bureau en 3D. Elle part de ce que je lui ai raconté, et elle dit quand elle ne sait pas.",
+  "role": "Conception, contenu et pilotage",
   "alt": "Le double en 3D de Florian, assis à son bureau devant le Mont-Blanc et le jet d'eau de Genève",
   "teaser": {
     "label": "Une conversation avec Meet Florian : la caméra se tourne vers l'objet dont il parle. Vidéo sans son."
   },
   "blocks": {
-    "why": {
-      "title": "Pourquoi ce projet",
+    "context": {
+      "title": "Contexte",
       "paragraphs": [
-        "Un CV répond à des questions que personne n'a posées. Un recruteur, lui, veut savoir quand je suis disponible, ce que j'ai vraiment fait chez JCDecaux, ou ce qui me manque pour son poste. Je voulais qu'il puisse le demander tout de suite, sans attendre un premier appel.",
-        "J'avais aussi une raison de développeur. Brancher un modèle de langage sur une page va vite. Lui confier mon nom devant des employeurs demande bien plus de soin, et c'est ce travail-là qui m'intéressait."
+        "Meet Florian est une IA qui répond aux questions sur mon parcours. On peut lui parler sur ce portfolio, ou sur son propre site, dans un bureau en 3D avec un personnage qui me ressemble.",
+        "Je cherche un poste en Suisse, et je voulais qu'un recruteur puisse obtenir une réponse tout de suite, sans attendre un premier échange. C'était aussi l'occasion de mener un projet d'IA complet, de l'idée à la mise en ligne."
       ]
     },
     "problem": {
-      "title": "Le risque",
+      "title": "Le problème",
       "paragraphs": [
-        "Un modèle de langage comble les trous. Demandez-lui si j'ai travaillé pour Kering : le nom est dans mes notes, il est tenté de dire oui. En réalité, Kering était client de la plateforme que je développais chez Neurones IT.",
-        "La nuance paraît mince. En entretien, elle suffit à passer pour quelqu'un qui gonfle son parcours. Tout le projet est construit autour de cette contrainte : aucune réponse ne doit m'attribuer ce que je n'ai pas fait."
+        "Un modèle de langage peut inventer quand il ne sait pas. Par exemple, Kering était client de la plateforme que je développais chez Neurones IT, mais n'a jamais été mon employeur. Un modèle peut facilement confondre les deux.",
+        "Face à un recruteur, je ne peux pas me permettre ce genre d'erreur. L'IA doit donc s'appuyer uniquement sur mes notes, et dire clairement quand elle n'a pas l'information."
       ]
     },
-    "answering": {
-      "title": "Comment il répond",
+    "role": {
+      "title": "Mon rôle",
       "paragraphs": [
-        "Pour les questions attendues, 48 réponses sont validées à l'avance, en français et en anglais. Elles sont servies mot pour mot, sans appeler de modèle.",
-        "Pour les autres, le modèle doit d'abord noter ce qu'on lui demande, ce que disent mes fiches et ce qui manque. Il rédige ensuite. Le code relit derrière lui et retire toute phrase qui contient un chiffre absent des fiches, se répète ou prétend être humaine. S'il ne reste rien de solide, il dit qu'il ne sait pas."
+        "J'ai défini le projet : ce que l'IA peut dire ou non, le ton des réponses, l'ambiance du bureau et l'expérience du visiteur. J'ai aussi fourni tout le contenu sur mon parcours et validé 48 réponses, en français et en anglais."
+      ]
+    },
+    "frontend": {
+      "title": "Un front-end développé avec l'IA",
+      "paragraphs": [
+        "Three.js ne fait pas partie de mes compétences. Le front-end, de la scène 3D à l'animation du personnage, a donc été entièrement développé à l'aide de l'intelligence artificielle. J'ai fixé la direction artistique, testé les versions et demandé des corrections jusqu'au résultat que je voulais."
+      ]
+    },
+    "accelerator": {
+      "title": "L'IA comme accélérateur",
+      "paragraphs": [
+        "Je me sers de l'IA comme d'un accélérateur, y compris sur l'API. Ici, elle m'a permis de mettre en ligne en huit jours une idée que je n'aurais pas pu réaliser seul dans ce délai. Mon travail est de cadrer, de vérifier et de décider."
       ]
     },
     "stack": {
       "title": "Stack"
     },
-    "character": {
-      "title": "Un personnage en trois essais",
+    "answering": {
+      "title": "Comment elle répond",
       "paragraphs": [
-        "Je voulais qu'on me reconnaisse. Un avatar tiré d'un selfie, puis un modèle 3D généré : aucun des deux ne m'a convaincu. J'ai gardé un dessin, et je l'ai animé en relief. Une carte de profondeur lui donne du volume, un shader dessine le regard, les paupières et la bouche.",
-        "Il cligne des yeux, réfléchit, puis se tourne vers la médaille ou les certificats quand il en parle. Derrière lui, le jet d'eau et le Mont-Blanc : c'est en Suisse romande que je cherche un poste."
+        "Les questions les plus courantes ont une réponse que j'ai validée à l'avance. Elle s'affiche telle quelle, sans passer par un modèle.",
+        "Les autres sont envoyées à un modèle de langage sur Amazon Bedrock, qui rédige à partir de mes notes. L'API contrôle ensuite le texte avant de l'afficher, et retire par exemple les phrases avec un chiffre qui ne vient pas de mes notes."
       ]
     },
-    "obstacles": {
-      "title": "Ce qui a résisté",
-      "items": [
-        {
-          "title": "Il racontait toujours la même histoire",
-          "body": "Un petit modèle ressert son meilleur exemple à chaque question. Le code compare donc chaque phrase à ce que le visiteur a déjà lu, et demande une seule réécriture."
-        },
-        {
-          "title": "Une recherche bien trop lourde",
-          "body": "Pour trouver la bonne fiche, j'utilisais un modèle de 2,2 Go et une base vectorielle. Quelques dizaines de lignes qui classent les mots font jeu égal sur mes questions de test."
-        }
+    "drawing": {
+      "title": "Un dessin plutôt qu'un modèle 3D",
+      "paragraphs": [
+        "J'ai essayé un avatar créé à partir d'un selfie, puis un modèle 3D généré. Le résultat ne me convenait pas. Le personnage est donc un dessin animé en relief : il bouge moins, mais il me ressemble."
       ]
     },
-    "removed": {
-      "title": "Ce que j'ai enlevé",
-      "items": [
-        {
-          "title": "Deux idées qui distrayaient",
-          "body": "La tête suivait la souris : drôle dix secondes, gênant ensuite. Chaque réponse citait sa fiche interne : inutile pour un recruteur. Les deux ont disparu."
-        },
-        {
-          "title": "Toute une infrastructure",
-          "body": "La première version demandait un serveur, une base vectorielle et un proxy. La dernière tient dans un seul projet, sans serveur à surveiller."
-        }
-      ]
-    },
-    "lessons": {
-      "title": "Ce que j'en retire",
-      "items": [
-        {
-          "title": "Mesurer avant de croire",
-          "body": "Une bonne réponse pendant une démo ne prouve rien. J'ai écrit 75 cas de test pour comparer les versions, et je relis aussi les textes : un bon score peut cacher une phrase maladroite."
-        },
-        {
-          "title": "La confiance se construit autour du modèle",
-          "body": "Le modèle est petit et peu coûteux. Les fiches, les réponses validées et les contrôles comptent davantage que sa taille."
-        }
+    "lighter": {
+      "title": "Une version plus légère",
+      "paragraphs": [
+        "La première version demandait un serveur, une base vectorielle et un modèle de recherche de 2,2 Go. Une recherche par mots les a remplacés, avec des résultats équivalents sur mes questions de test et un hébergement gratuit."
       ]
     },
     "results": {
@@ -89,47 +73,47 @@
           "value": "75"
         },
         {
-          "label": "Bonne fiche parmi les trois premières",
-          "value": "55 fois sur 56"
+          "label": "Bonne note parmi les trois premières",
+          "value": "55 sur 56"
         },
         {
           "label": "Tests automatisés de l'API",
           "value": "68"
         },
         {
-          "label": "Poids des meubles en 3D",
-          "value": "1,9 Mo"
+          "label": "Du premier commit à la mise en ligne",
+          "value": "8 jours"
         }
       ]
     },
-    "limits": {
-      "title": "Ce qu'il ne sait pas faire",
+    "lessons": {
+      "title": "Ce que je changerais",
       "items": [
         {
-          "title": "Repérer une phrase fausse",
-          "body": "Les contrôles attrapent un chiffre inventé, pas une fiche mal comprise. Quand une question revient souvent, je lui écris une réponse validée."
+          "title": "Commencer plus simple",
+          "body": "L'infrastructure de départ était trop lourde pour une vingtaine de notes. La prochaine fois, je partirai de la version la plus simple et j'ajouterai seulement ce que les tests justifient."
         },
         {
-          "title": "Parler avec les mains",
-          "body": "Le personnage reste un dessin en relief : sa tête tourne de quelques degrés, ses bras ne bougent pas. Aller plus loin demanderait un vrai modèle 3D, et j'ai préféré la ressemblance."
+          "title": "Mieux contrôler le sens",
+          "body": "Les contrôles repèrent un chiffre inventé, mais pas une note mal comprise. Pour l'instant, il faut relire les réponses pour s'en rendre compte. C'est le prochain point à améliorer."
         }
       ]
     },
     "making-of": {
       "alt": "Trois étapes : le dessin d'origine, sa carte de profondeur en gris, puis le personnage dans la scène.",
-      "caption": "Du dessin au personnage : la carte de profondeur donne le relief."
+      "caption": "Du dessin au personnage, à l'aide d'une carte de profondeur."
     },
     "answer-medal": {
       "alt": "En thème sombre, le personnage se tourne vers la médaille d'Overbound pendant que la réponse s'affiche.",
-      "caption": "Une question sur Overbound : la caméra va vers la médaille."
+      "caption": "Quand on parle d'Overbound, la caméra se tourne vers la médaille."
     },
     "answer-honest": {
       "alt": "À la question « Are you really Florian? », la réponse précise qu'il s'agit d'une IA.",
-      "caption": "Il ne se fait jamais passer pour moi."
+      "caption": "Quand on lui pose la question, elle répond qu'elle est une IA."
     },
     "answer-certificates": {
       "alt": "Le personnage près des trois certificats encadrés, avec les liens de vérification dans la conversation.",
-      "caption": "Les certifications arrivent avec leur lien de vérification."
+      "caption": "Les certifications s'affichent avec leur lien de vérification."
     },
     "phones": {
       "alt": "Trois téléphones montrent l'accueil et deux conversations, en thème clair et en thème sombre.",
