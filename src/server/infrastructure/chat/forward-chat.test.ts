@@ -96,7 +96,7 @@ describe("forwardChat", () => {
         API,
       );
 
-    for (let i = 0; i < 40; i++) expect((await send()).status).toBe(200);
+    for (let i = 0; i < 100; i++) expect((await send()).status).toBe(200);
     expect((await send()).status).toBe(429);
   });
 
