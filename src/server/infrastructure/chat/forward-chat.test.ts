@@ -37,6 +37,20 @@ describe("forwardChat", () => {
     expect(api.mock.calls[0]?.[1]?.headers).toEqual({ Authorization: "Bearer secret" });
   });
 
+  it("tells the API which visitor is asking, over what the visitor claims", async () => {
+    vi.stubEnv("CHAT_API_KEY", "secret");
+    const api = stubApi(async () => Response.json({}));
+    const headers = { "x-forwarded-for": "5.6.7.8", "x-visitor": "9.9.9.9" };
+
+    await forwardChat(
+      request("POST", "conversations", { body: "{}", headers }),
+      ["conversations"],
+      API,
+    );
+
+    expect(api.mock.calls[0]?.[1]?.headers).toMatchObject({ "X-Visitor": "5.6.7.8" });
+  });
+
   it.each([
     ["GET", ["docs"]],
     ["GET", ["conversations"]],
@@ -70,17 +84,19 @@ describe("forwardChat", () => {
     expect(reply.status).toBe(413);
   });
 
-  it("limits the messages of one address", async () => {
+  it.each([
+    ["messages", "1.2.3.4", ["conversations", ID, "messages"]],
+    ["new conversations", "1.2.3.5", ["conversations"]],
+  ])("limits the %s of one address", async (_label, address, path) => {
     stubApi(async () => new Response("{}"));
-    const path = ["conversations", ID, "messages"];
     const send = () =>
       forwardChat(
-        request("POST", path.join("/"), { body: "{}", headers: { "x-forwarded-for": "1.2.3.4" } }),
+        request("POST", path.join("/"), { body: "{}", headers: { "x-forwarded-for": address } }),
         path,
         API,
       );
 
-    for (let i = 0; i < 30; i++) expect((await send()).status).toBe(200);
+    for (let i = 0; i < 100; i++) expect((await send()).status).toBe(200);
     expect((await send()).status).toBe(429);
   });
 
